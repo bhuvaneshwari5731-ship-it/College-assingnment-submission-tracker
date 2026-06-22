@@ -1,0 +1,78 @@
+import React, { useState } from "react";
+
+function App() {
+  const [studentName, setStudentName] = useState("");
+  const [assignment, setAssignment] = useState("");
+  const [submissions, setSubmissions] = useState([]);
+
+  const addSubmission = () => {
+    if (!studentName || !assignment) {
+      alert("Fill all fields");
+      return;
+    }
+
+    const newSubmission = {
+      id: Date.now(),
+      studentName,
+      assignment,
+      status: "Submitted",
+    };
+
+    setSubmissions([...submissions, newSubmission]);
+    setStudentName("");
+    setAssignment("");
+  };
+
+  const deleteSubmission = (id) => {
+    setSubmissions(submissions.filter((item) => item.id !== id));
+  };
+
+  return (
+    <div style={{ padding: "20px", textAlign: "center" }}>
+      <h1>College Assignment Submission Tracker</h1>
+
+      <input
+        type="text"
+        placeholder="Student Name"
+        value={studentName}
+        onChange={(e) => setStudentName(e.target.value)}
+      />
+
+      <input
+        type="text"
+        placeholder="Assignment Name"
+        value={assignment}
+        onChange={(e) => setAssignment(e.target.value)}
+        style={{ marginLeft: "10px" }}
+      />
+
+      <button onClick={addSubmission} style={{ marginLeft: "10px" }}>
+        Add
+      </button>
+
+      <h2>Submission List</h2>
+
+      {submissions.map((item) => (
+        <div
+          key={item.id}
+          style={{
+            border: "1px solid gray",
+            padding: "10px",
+            margin: "10px auto",
+            width: "350px",
+          }}
+        >
+          <p><b>Student:</b> {item.studentName}</p>
+          <p><b>Assignment:</b> {item.assignment}</p>
+          <p><b>Status:</b> {item.status}</p>
+
+          <button onClick={() => deleteSubmission(item.id)}>
+            Delete
+          </button>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export default App;
